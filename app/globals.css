@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #fafaf8;
+  color: #3e3e40;
+}
+
+::selection {
+  background-color: #93b52e;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #93b52e;
+  outline-offset: 3px;
+}
+
+/* Thin architectural corner marks — signature element */
+.corner-marks {
+  position: relative;
+}
+.corner-marks::before,
+.corner-marks::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.corner-marks::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid #93b52e;
+  border-left: 1px solid #93b52e;
+}
+.corner-marks::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid #93b52e;
+  border-right: 1px solid #93b52e;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
